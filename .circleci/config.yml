@@ -1,28 +1,14 @@
-name: Python CI
-
-on:
-  push:
-    branches: [ "main" ]
-  pull_request:
-    branches: [ "main" ]
-
+version: 2.1
 jobs:
   test:
-    runs-on: ubuntu-latest
-
+    docker:
+      - image: cimg/python:3.10
     steps:
-      - name: Check out repository code
-        uses: actions/checkout@v3
+      - checkout
+      - run: python -m unittest tests.py
 
-      - name: Set up Python
-        uses: actions/setup-python@v4
-        with:
-          python-version: '3.11'
-
-      - name: Install dependencies
-        run: |
-          python -m pip install --upgrade pip
-          if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
-
-      - name: Run Tests
-        run: python -m unittest tests.py
+workflows:
+  version: 2
+  run-tests:
+    jobs:
+      - test
